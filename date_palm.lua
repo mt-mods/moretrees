@@ -43,7 +43,7 @@ for k, v in pairs(trunk.tiles) do
 	ftrunk.tiles[k] = v
 end
 ftrunk.drop = "moretrees:date_palm_trunk"
-ftrunk.after_destruct = function(pos, oldnode)
+ftrunk.after_destruct = function(pos)
 	local dates = core.find_nodes_in_area(
 		{ x = pos.x - 2, y = pos.y, z = pos.z - 2 },
 		{ x = pos.x + 2, y = pos.y, z = pos.z + 2 },
@@ -82,7 +82,7 @@ local date_regrow_abm_spec = {
 	nodenames = { "moretrees:date_palm_ffruit_trunk", "moretrees:date_palm_mfruit_trunk" },
 	interval = moretrees.dates_flower_interval,
 	chance = moretrees.dates_flower_chance,
-	action = function(pos, node, active_object_count, active_object_count_wider)
+	action = function(pos, node)
 		local dates = core.find_nodes_in_area(
 			{ x = pos.x - 2, y = pos.y, z = pos.z - 2 },
 			{ x = pos.x + 2, y = pos.y, z = pos.z + 2 },
@@ -119,7 +119,7 @@ core.register_abm({
 	nodenames = { "moretrees:date_palm_fruit_trunk" },
 	interval = 1,
 	chance = 1,
-	action = function(pos, node, active_object_count, active_object_count_wider)
+	action = function(pos)
 		local type
 		if math.random(100) <= moretrees.dates_female_percent then
 			type = "f"
@@ -318,7 +318,7 @@ local function dates_print_search_stats(log)
 			sect_search_stats.max
 		)
 	else
-		stats = string.format("Male date tree searching stats: searches: 0/0:  average: (no searches yet)")
+		stats = "Male date tree searching stats: searches: 0/0:  average: (no searches yet)"
 	end
 	if log then
 		core.log("action", "[moretrees] " .. stats)
@@ -330,7 +330,7 @@ core.register_chatcommand("dates_stats", {
 	description = "Print male date palm search statistics",
 	params = "|chat|log|reset",
 	privs = { server = true },
-	func = function(name, param)
+	func = function(_, param)
 		param = string.lower(param:gsub("%s+", ""))
 		if param == "" or param == "chat" then
 			return dates_print_search_stats(false)
@@ -354,7 +354,7 @@ local function find_female_trunk(fbpos)
 	)
 	local ftpos
 	local d = 99
-	for x, pos in pairs(trunks) do
+	for _, pos in pairs(trunks) do
 		local ssq = 0
 		for _, c in pairs({ "x", "z" }) do
 			local dc = pos[c] - fbpos[c]
@@ -377,7 +377,7 @@ local function find_male_blossom_near_trunk(fbpos, mtpos)
 		{ x = mtpos.x + 2, y = mtpos.y, z = mtpos.z + 2 },
 		"moretrees:dates_m0"
 	)
-	for x, mbpos in pairs(blossoms) do
+	for _, mbpos in pairs(blossoms) do
 		local ssq = 0
 		for _, c in pairs({ "x", "z" }) do
 			local dc = mbpos[c] - fbpos[c]
@@ -391,7 +391,7 @@ end
 
 -- Find a male blossom in range of a specific female blossom,
 -- using a nested list of male blossom positions
-local function find_male_blossom_in_mpalms(ftpos, fbpos, mpalms)
+local function find_male_blossom_in_mpalms(_ftpos, fbpos, mpalms)
 	-- Process the elements of mpalms.sect (index -4 .. 4) in random order
 	-- First, compute the order in which the sectors will be searched
 	local sect_index = {}
@@ -557,7 +557,7 @@ local function find_male_blossom(fbpos)
 end
 
 -- Growing function for dates
-local dates_growfn = function(pos, elapsed)
+local dates_growfn = function(pos)
 	local node = core.get_node(pos)
 	local delay = moretrees.dates_grow_interval
 	local action
@@ -761,7 +761,7 @@ if moretrees.dates_regrow_pollinated or moretrees.dates_regrow_unpollinated_perc
 	local spec = {
 		name = "moretrees:restart_dates_regrow_timer",
 		nodenames = "group:moretrees_dates",
-		action = function(pos, node, active_object_count, active_object_count_wider)
+		action = function(pos)
 			local timer = core.get_node_timer(pos)
 			if not timer:is_started() then
 				dates_starttimer(pos)

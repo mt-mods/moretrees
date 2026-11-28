@@ -125,9 +125,9 @@ for i in ipairs(moretrees.cutting_tools) do
 end
 
 -- give tool back with wear preserved
-core.register_on_craft(function(itemstack, player, old_craft_grid, craft_inv)
+core.register_on_craft(function(itemstack, _, old_craft_grid, craft_inv)
 	if itemstack:get_name() == "moretrees:coconut_milk" then
-		for i, j in pairs(old_craft_grid) do
+		for _, j in pairs(old_craft_grid) do
 			-- find tool used to do the craft
 			local ocg_name = j:get_name()
 			if (ocg_name ~= "") and (ocg_name ~= "moretrees:coconut") and (ocg_name ~= "vessels:drinking_glass") then

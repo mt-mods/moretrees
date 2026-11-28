@@ -245,10 +245,12 @@ local dirs2 = { 12, 9, 18, 7, 12 }
 
 local moretrees_new_leaves_drawtype = "allfaces_optional"
 local moretrees_plantlike_leaves_visual_scale = 1
+local moretrees_new_leaves_waving = 1
 
 if moretrees.plantlike_leaves then
 	moretrees_new_leaves_drawtype = "plantlike"
 	moretrees_plantlike_leaves_visual_scale = math.sqrt(2)
+	moretrees_new_leaves_waving = nil
 end
 
 -- redefine default leaves to handle plantlike and/or leaf decay options
@@ -324,12 +326,9 @@ for i in ipairs(moretrees.treelist) do
 		end
 
 		local moretrees_leaves_inventory_image = nil
-		local moretrees_new_leaves_waving = nil
 
 		if moretrees.plantlike_leaves then
 			moretrees_leaves_inventory_image = core.inventorycube("moretrees_" .. treename .. "_leaves.png")
-		else
-			moretrees_new_leaves_waving = 1
 		end
 
 		core.register_node("moretrees:" .. treename .. "_leaves", {
@@ -482,7 +481,7 @@ for i in ipairs(moretrees.treelist) do
 			on_construct = function(pos)
 				core.get_node_timer(pos):start(300)
 			end,
-			on_timer = function(pos, elapsed)
+			on_timer = function(pos)
 				if moretrees.can_grow(pos, treename) then
 					--moretrees["grow_" .. treename](pos)
 					core.set_node(pos, { name = "air" })
@@ -546,7 +545,7 @@ for i in ipairs(moretrees.treelist) do
 		on_construct = function(pos)
 			core.get_node_timer(pos):start(2)
 		end,
-		on_timer = function(pos, elapsed)
+		on_timer = function(pos)
 			if moretrees.can_grow(pos, treename) then
 				--moretrees["grow_" .. treename](pos)
 				core.set_node(pos, { name = "air" })
@@ -607,7 +606,7 @@ for i in ipairs(moretrees.treelist) do
 		nodenames = { "moretrees:" .. treename .. "_trunk_sideways" },
 		interval = 1,
 		chance = 1,
-		action = function(pos, node, active_object_count, active_object_count_wider)
+		action = function(pos, node)
 			local fdir = node.param2 or 0
 			local nfdir = dirs2[fdir + 1]
 			core.add_node(pos, { name = "moretrees:" .. treename .. "_trunk", param2 = nfdir })
@@ -647,8 +646,6 @@ for color = 1, #jungleleaves do
 	if moretrees.plantlike_leaves then
 		moretrees_leaves_inventory_image =
 			core.inventorycube("moretrees_jungletree_leaves_" .. jungleleaves[color] .. ".png")
-	else
-		moretrees_new_leaves_waving = 1
 	end
 
 	core.register_node(leave_name, {
@@ -765,7 +762,7 @@ core.register_abm({
 	nodenames = { "moretrees:rubber_tree_trunk_empty_sideways" },
 	interval = 1,
 	chance = 1,
-	action = function(pos, node, active_object_count, active_object_count_wider)
+	action = function(pos, node)
 		local fdir = node.param2 or 0
 		local nfdir = dirs2[fdir + 1]
 		core.add_node(pos, { name = "moretrees:rubber_tree_trunk_empty", param2 = nfdir })

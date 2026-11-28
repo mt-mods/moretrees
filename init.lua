@@ -191,7 +191,7 @@ core.register_on_mods_loaded(function()
 	core.set_gen_notify("decoration", deco_ids)
 end)
 
-core.register_on_generated(function(minp, maxp, blockseed)
+core.register_on_generated(function()
 	local g = core.get_mapgen_object("gennotify")
 	local locations = {}
 	for _, id in pairs(deco_ids) do

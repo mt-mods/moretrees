@@ -22,7 +22,7 @@ for k, v in pairs(trunk.tiles) do
 end
 ftrunk.drop = "moretrees:palm_trunk"
 gftrunk.drop = "moretrees:palm_trunk"
-ftrunk.after_destruct = function(pos, oldnode)
+ftrunk.after_destruct = function(pos)
 	local coconuts = core.find_nodes_in_area(
 		{ x = pos.x - 1, y = pos.y, z = pos.z - 1 },
 		{ x = pos.x + 1, y = pos.y, z = pos.z + 1 },
@@ -49,7 +49,7 @@ local coconut_regrow_abm_spec = {
 	nodenames = { "moretrees:palm_fruit_trunk" },
 	interval = moretrees.coconut_flower_interval,
 	chance = moretrees.coconut_flower_chance,
-	action = function(pos, node, active_object_count, active_object_count_wider)
+	action = function(pos)
 		local coconuts = core.find_nodes_in_area(
 			{ x = pos.x - 1, y = pos.y, z = pos.z - 1 },
 			{ x = pos.x + 1, y = pos.y, z = pos.z + 1 },
@@ -85,7 +85,7 @@ core.register_abm({
 	min_y = -16,
 	max_y = 48,
 	label = "converts palm trunk to a regular fruit trunk, and spawns some coconuts",
-	action = function(pos, node, active_object_count, active_object_count_wider)
+	action = function(pos)
 		core.swap_node(pos, { name = "moretrees:palm_fruit_trunk" })
 		local poslist = core.find_nodes_in_area(
 			{ x = pos.x - 1, y = pos.y, z = pos.z - 1 },
@@ -112,7 +112,7 @@ core.register_abm({
 
 -- Register coconuts, and make them regrow
 
-local coconut_growfn = function(pos, elapsed)
+local coconut_growfn = function(pos)
 	local node = core.get_node(pos)
 	local delay = moretrees.coconut_grow_interval
 	if not node then
@@ -200,7 +200,7 @@ if moretrees.coconuts_convert_existing_palms then
 	local spec = {
 		name = "moretrees:convert_existing_cocos_palms_to_regrow_coconuts",
 		nodenames = "moretrees:coconut",
-		action = function(pos, node, active_object_count, active_object_count_wider)
+		action = function(pos)
 			local trunks
 			local cvtrunks
 			local leaves
@@ -315,7 +315,7 @@ if moretrees.coconuts_regrow then
 	local spec = {
 		name = "moretrees:restart_coconut_regrow_timer",
 		nodenames = "group:moretrees_coconut",
-		action = function(pos, node, active_object_count, active_object_count_wider)
+		action = function(pos)
 			local timer = core.get_node_timer(pos)
 			if not timer:is_started() then
 				coconut_starttimer(pos)
