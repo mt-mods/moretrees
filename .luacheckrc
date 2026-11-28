@@ -13,7 +13,7 @@ read_globals = {
 	"minetest", "core",
 	"vector", "VoxelManip",
 	"VoxelArea", "PseudoRandom",
-	"ItemStack", "dump",
+	"ItemStack", "dump", "PcgRandom",
 	string = {fields = {"split"}},
   table = {fields = {"copy", "getn"}},
 

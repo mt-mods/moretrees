@@ -130,86 +130,6 @@ moretrees.spawn_fir_snow_object = "moretrees.grow_fir_snow"
 moretrees.spawn_poplar_object = moretrees.poplar_model
 moretrees.spawn_poplar_small_object = moretrees.poplar_small_model
 
-local deco_ids = {}
-
-function translate_biome_defs(def, treename, index)
-	if not index then
-		index = 1
-	end
-	local deco_def = {
-		name = treename .. "_" .. index,
-		deco_type = "simple",
-		place_on = def.place_on,
-		sidelen = 16,
-		fill_ratio = def.fill_ratio or 0.001,
-		--biomes eventually?
-		y_min = def.min_elevation,
-		y_max = def.max_elevation,
-		spawn_by = def.spawn_by,
-		num_spawn_by = def.num_spawn_by,
-		decoration = "moretrees:" .. treename .. "_sapling_ongen",
-	}
-
-	deco_ids[#deco_ids + 1] = treename .. ("_" .. index or "_1")
-
-	return deco_def
-end
-
-core.register_decoration(translate_biome_defs(moretrees.beech_biome, "beech"))
-core.register_decoration(translate_biome_defs(moretrees.apple_tree_biome, "apple_tree"))
-core.register_decoration(translate_biome_defs(moretrees.oak_biome, "oak"))
-core.register_decoration(translate_biome_defs(moretrees.sequoia_biome, "sequoia"))
-core.register_decoration(translate_biome_defs(moretrees.palm_biome, "palm"))
-core.register_decoration(translate_biome_defs(moretrees.date_palm_biome, "date_palm", 1))
-core.register_decoration(translate_biome_defs(moretrees.date_palm_biome_2, "date_palm", 2))
-core.register_decoration(translate_biome_defs(moretrees.cedar_biome, "cedar"))
-core.register_decoration(translate_biome_defs(moretrees.rubber_tree_biome, "rubber_tree"))
-core.register_decoration(translate_biome_defs(moretrees.willow_biome, "willow"))
-core.register_decoration(translate_biome_defs(moretrees.birch_biome, "birch"))
-core.register_decoration(translate_biome_defs(moretrees.spruce_biome, "spruce"))
-if core.get_modpath("default") then
-	core.register_decoration(translate_biome_defs(moretrees.jungletree_biome, "jungletree"))
-end
-core.register_decoration(translate_biome_defs(moretrees.fir_biome, "fir", 1))
-if core.get_modpath("snow") then
-	core.register_decoration(translate_biome_defs(moretrees.fir_biome_snow, "fir", 2))
-end
-core.register_decoration(translate_biome_defs(moretrees.poplar_biome, "poplar", 1))
-core.register_decoration(translate_biome_defs(moretrees.poplar_biome_2, "poplar", 2))
-core.register_decoration(translate_biome_defs(moretrees.poplar_biome_3, "poplar", 3))
-core.register_decoration(translate_biome_defs(moretrees.poplar_small_biome, "poplar_small", 4))
-core.register_decoration(translate_biome_defs(moretrees.poplar_small_biome_2, "poplar_small", 5))
-
---[[
-	this is purposefully wrapped in a on mods loaded callback to that it gets the proper ids
-	if other mods clear the registered decorations
-]]
-core.register_on_mods_loaded(function()
-	for k, v in pairs(deco_ids) do
-		deco_ids[k] = core.get_decoration_id(v)
-	end
-	core.set_gen_notify("decoration", deco_ids)
-end)
-
-core.register_on_generated(function()
-	local g = core.get_mapgen_object("gennotify")
-	local locations = {}
-	for _, id in pairs(deco_ids) do
-		local deco_locations = g["decoration#" .. id] or {}
-		for _, pos in pairs(deco_locations) do
-			locations[#locations + 1] = pos
-		end
-	end
-
-	if #locations == 0 then
-		return
-	end
-	for _, pos in ipairs(locations) do
-		local timer = core.get_node_timer(vector.offset(pos, 0, 1, 0))
-		timer:start(math.random(2, 10))
-	end
-end)
-
 -- Code to spawn a birch tree
 
 function moretrees.grow_birch(pos)
@@ -369,5 +289,7 @@ if moretrees.grow_legacy_saplings then
 		end,
 	})
 end
+
+dofile(modpath .. "/mapgen.lua")
 
 core.log("info", "[moretrees] Loading done")
