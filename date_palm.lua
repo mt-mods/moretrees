@@ -747,7 +747,7 @@ for _, suffix in ipairs({ "f0", "f1", "f2", "f3", "f4", "m0", "fn", "n" }) do
 		drop = dropfn,
 		selection_box = {
 			type = "fixed",
-			fixed = { -0.3, -0.3, -0.3, 0.3, 3.5, 0.3 },
+			fixed = { -0.3, -0.5, -0.3, 0.3, 1.5, 0.3 },
 		},
 		on_timer = dates_growfn,
 		on_construct = (moretrees.dates_regrow_pollinated or moretrees.dates_regrow_unpollinated_percent > 0)
