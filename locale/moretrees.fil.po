@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-21 13:05-0500\n"
 "PO-Revision-Date: 2026-11-29 02:03+0000\n"
-"Last-Translator: Anonymous <noreply@weblate.org>\n"
+"Last-Translator: Houfalafel <meow98317@gmail.com>\n"
 "Language-Team: Filipino <https://translate.luanti.ch/projects/mt-mods/"
 "moretrees/fil/>\n"
 "Language: fil\n"
@@ -814,11 +814,11 @@ msgstr ""
 
 #: node_defs.lua:610
 msgid "Red"
-msgstr ""
+msgstr "Pulang"
 
 #: node_defs.lua:610
 msgid "Yellow"
-msgstr ""
+msgstr "Dilaw na"
 
 #: node_defs.lua:623
 msgid "Jungle Tree Leaves (@1)"
