@@ -415,6 +415,7 @@ for i in ipairs(moretrees.treelist) do
 				material = planks_name,
 				groups = { choppy = 2, oddly_breakable_by_hand = 2, flammable = 2 },
 				sounds = xcompat.sounds.node_sound_wood_defaults(),
+				check_for_pole = true,
 			})
 			default.register_fence_rail("moretrees:" .. treename .. "_fence_rail", {
 				description = moretrees.treedesc[treename].fence_rail,
