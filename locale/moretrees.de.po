@@ -6,8 +6,8 @@ msgstr ""
 "Project-Id-Version: moretrees\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-21 09:46-0500\n"
-"PO-Revision-Date: 2026-12-01 20:45+0000\n"
-"Last-Translator: Anonymous <noreply@weblate.org>\n"
+"PO-Revision-Date: 2026-12-07 00:55+0000\n"
+"Last-Translator: Wuzzy <Wuzzy@disroot.org>\n"
 "Language-Team: German <https://translate.luanti.ch/projects/mt-mods/"
 "moretrees/de/>\n"
 "Language: de\n"
@@ -811,11 +811,11 @@ msgstr "@1 (schnelles Wachstum)"
 
 #: node_defs.lua:610
 msgid "Yellow"
-msgstr "gelb"
+msgstr "Gelbes"
 
 #: node_defs.lua:610
 msgid "Red"
-msgstr "rot"
+msgstr "Rotes"
 
 #: node_defs.lua:623
 msgid "Jungle Tree Leaves (@1)"
