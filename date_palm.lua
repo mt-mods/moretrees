@@ -99,9 +99,9 @@ local date_regrow_abm_spec = {
 			local datenode = core.get_node(datepos)
 			if datenode.name == "air" then
 				if node.name == "moretrees:date_palm_ffruit_trunk" then
-					core.swap_node(datepos, { name = "moretrees:dates_f0" })
+					core.set_node(datepos, { name = "moretrees:dates_f0" })
 				else
-					core.swap_node(datepos, { name = "moretrees:dates_m0" })
+					core.set_node(datepos, { name = "moretrees:dates_m0" })
 				end
 			end
 		end
@@ -136,9 +136,9 @@ core.register_abm({
 		for _, genpos in pairs(dates1) do
 			if math.random(100) <= 20 then
 				if type == "m" then
-					core.swap_node(genpos, { name = "moretrees:dates_n" })
+					core.set_node(genpos, { name = "moretrees:dates_n" })
 				else
-					core.swap_node(genpos, { name = "moretrees:dates_f4" })
+					core.set_node(genpos, { name = "moretrees:dates_f4" })
 				end
 			end
 		end
@@ -150,9 +150,9 @@ core.register_abm({
 		for _, genpos in pairs(dates2) do
 			if math.random(100) <= 5 then
 				if type == "m" then
-					core.swap_node(genpos, { name = "moretrees:dates_n" })
+					core.set_node(genpos, { name = "moretrees:dates_n" })
 				else
-					core.swap_node(genpos, { name = "moretrees:dates_f4" })
+					core.set_node(genpos, { name = "moretrees:dates_f4" })
 				end
 			end
 		end
@@ -760,6 +760,7 @@ end
 if moretrees.dates_regrow_pollinated or moretrees.dates_regrow_unpollinated_percent > 0 then
 	local spec = {
 		name = "moretrees:restart_dates_regrow_timer",
+		run_at_every_load = true,
 		nodenames = "group:moretrees_dates",
 		action = function(pos)
 			local timer = core.get_node_timer(pos)
